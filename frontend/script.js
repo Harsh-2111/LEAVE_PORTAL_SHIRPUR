@@ -520,8 +520,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const isStudent = roleSelect.value === 'student';
     loginIdInput.inputMode = isStudent ? 'numeric' : 'text';
     loginIdInput.maxLength = isStudent ? 11 : 100;
-    loginIdInput.minLength = isStudent ? 11 : 0;
-    loginIdInput.pattern = isStudent ? '[0-9]{11}' : '';
     loginIdInput.placeholder = isStudent ? '11-digit SAP ID' : 'Login ID';
     if (isStudent) loginIdInput.value = loginIdInput.value.replace(/\D/g, '').slice(0, 11);
     document.getElementById('student-forgot-password-button')?.classList.toggle('hidden', roleSelect.value !== 'student');
